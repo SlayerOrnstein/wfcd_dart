@@ -24,7 +24,7 @@ enum Polarities {
   /// Aura
   aura('AP_ANY');
 
-  const Polarities(this.value);
+  new(this.value);
 
   /// Raw value
   final String value;

@@ -15,7 +15,7 @@ enum Avatars {
   /// Misc drops
   items('additionalItemByAvatar');
 
-  const Avatars(this.id);
+  new(this.id);
 
   /// HTML ID
   final String id;

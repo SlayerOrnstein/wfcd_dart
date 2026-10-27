@@ -10,7 +10,7 @@ part 'bounty_reward.mapper.dart';
 @MappableClass()
 class BountyRewardTable with BountyRewardTableMappable {
   /// {@macro bounty_reward_table}
-  const BountyRewardTable({required this.id, required this.level, required this.rewards});
+  const new({required this.id, required this.level, required this.rewards});
 
   /// Create a [BountyRewardTable] from a map
   static const BountyRewardTable Function(Map<String, dynamic> map) fromMap = BountyRewardTableMapper.fromMap;
@@ -31,7 +31,7 @@ class BountyRewardTable with BountyRewardTableMappable {
 @MappableClass(discriminatorValue: 'BountyReward')
 class BountyReward extends ItemDrop with BountyRewardMappable {
   /// {@macro bounty_reward}
-  const BountyReward({
+  const new({
     required super.id,
     required super.item,
     required super.rarity,

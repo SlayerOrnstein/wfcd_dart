@@ -11,7 +11,7 @@ part 'drop_data.mapper.dart';
 @MappableClass()
 class DropData with DropDataMappable {
   /// {@macro drop-data}
-  const DropData({
+  const new({
     this.blueprintDrops = const [],
     this.bountyRewardTables = const [],
     this.resourcesByAvatar = const [],

@@ -4,7 +4,7 @@ part 'intrinsics.mapper.dart';
 
 @MappableClass(caseStyle: CaseStyle.upperSnakeCase)
 class RawIntrinsics with RawIntrinsicsMappable {
-  RawIntrinsics({
+  new({
     required this.lppSpace,
     required this.lpsEngineering,
     required this.lpsGunnery,
@@ -35,7 +35,7 @@ class RawIntrinsics with RawIntrinsicsMappable {
 
 @MappableClass()
 class Intrinsics with IntrinsicsMappable {
-  Intrinsics({
+  new({
     required this.railJack,
     required this.engineering,
     required this.gunnery,
@@ -49,7 +49,7 @@ class Intrinsics with IntrinsicsMappable {
     required this.endurance,
   });
 
-  factory Intrinsics.fromRaw(RawIntrinsics raw) {
+  factory fromRaw(RawIntrinsics raw) {
     return Intrinsics(
       railJack: ((raw.lppSpace ?? 0) / 1000).floor(),
       engineering: raw.lpsEngineering ?? 0,

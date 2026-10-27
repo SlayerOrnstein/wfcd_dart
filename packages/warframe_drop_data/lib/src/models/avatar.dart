@@ -9,7 +9,7 @@ part 'avatar.mapper.dart';
 @MappableClass()
 class Avatar with AvatarMappable {
   /// {@macro enemy}
-  Avatar({required this.id, required this.name, required this.chance, required this.items});
+  new({required this.id, required this.name, required this.chance, required this.items});
 
   /// Creates an [Avatar] from map
   static const Avatar Function(Map<String, dynamic> map) fromMap = AvatarMapper.fromMap;

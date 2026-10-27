@@ -10,7 +10,7 @@ part 'mission_reward.mapper.dart';
 @MappableClass()
 class Planet with PlanetMappable {
   /// {@macro planet}
-  Planet({required this.name, required this.nodes});
+  new({required this.name, required this.nodes});
 
   /// Creates a [Planet] from map
   static const Planet Function(Map<String, dynamic> map) fromMap = PlanetMapper.fromMap;
@@ -28,7 +28,7 @@ class Planet with PlanetMappable {
 @MappableClass(discriminatorKey: 'type')
 sealed class RegionRewardPool with RegionRewardPoolMappable {
   /// {@macro node}
-  RegionRewardPool({required this.name, this.gameMode, this.isEvent});
+  new({required this.name, this.gameMode, this.isEvent});
 
   /// Get a either a [MultiRewardPool] or [SingleRewardPool] depending on type.
   static const RegionRewardPool Function(Map<String, dynamic> map) fromMap = RegionRewardPoolMapper.fromMap;
@@ -49,7 +49,7 @@ sealed class RegionRewardPool with RegionRewardPoolMappable {
 @MappableClass(discriminatorValue: 'end_of_mission')
 final class SingleRewardPool extends RegionRewardPool with SingleRewardPoolMappable {
   /// {@macro node_nonendless}
-  SingleRewardPool({required super.name, super.gameMode, super.isEvent, List<ItemDrop>? rewards})
+  new({required super.name, super.gameMode, super.isEvent, List<ItemDrop>? rewards})
     : rewards = rewards ?? [];
 
   /// Creates a [SingleRewardPool] from map
@@ -65,7 +65,7 @@ final class SingleRewardPool extends RegionRewardPool with SingleRewardPoolMappa
 @MappableClass(discriminatorValue: 'rotations')
 final class MultiRewardPool extends RegionRewardPool with MultiRewardPoolMappable {
   /// {@macro node_endless}
-  MultiRewardPool({required super.name, super.gameMode, super.isEvent, Rotations? rewards})
+  new({required super.name, super.gameMode, super.isEvent, Rotations? rewards})
     : rewards = rewards ?? Rotations.empty();
 
   /// Creates a [MultiRewardPool] from map

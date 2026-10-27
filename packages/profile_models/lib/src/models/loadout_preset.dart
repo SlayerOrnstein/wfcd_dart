@@ -6,7 +6,7 @@ part 'loadout_preset.mapper.dart';
 
 @MappableClass()
 class RawSlotPreset with RawSlotPresetMappable {
-  RawSlotPreset({required this.itemId, required this.mod, required this.cus, required this.hide});
+  new({required this.itemId, required this.mod, required this.cus, required this.hide});
 
   @MappableField(key: 'ItemId')
   final JsonObject? itemId;
@@ -17,7 +17,7 @@ class RawSlotPreset with RawSlotPresetMappable {
 
 @MappableClass()
 class RawLoadoutPreset with RawLoadoutPresetMappable {
-  RawLoadoutPreset({
+  new({
     required this.focusSchool,
     required this.presetIcon,
     required this.favorite,
@@ -54,9 +54,9 @@ class RawLoadoutPreset with RawLoadoutPresetMappable {
 
 @MappableClass()
 class SlotPreset with SlotPresetMappable {
-  SlotPreset({required this.id, required this.modPreset, required this.appearancePreset, this.isHidden = false});
+  new({required this.id, required this.modPreset, required this.appearancePreset, this.isHidden = false});
 
-  factory SlotPreset.fromRaw(RawSlotPreset raw) {
+  factory fromRaw(RawSlotPreset raw) {
     final isHidden = raw.hide ?? false;
     String toPreseChar(int code) => String.fromCharCode(64 + (code + 1));
 
@@ -76,7 +76,7 @@ class SlotPreset with SlotPresetMappable {
 
 @MappableClass()
 class LoadoutPreset with LoadoutPresetMappable {
-  LoadoutPreset({
+  new({
     required this.focusSchool,
     required this.icon,
     required this.name,
@@ -90,7 +90,7 @@ class LoadoutPreset with LoadoutPresetMappable {
     this.isFavorite = false,
   });
 
-  factory LoadoutPreset.fromRaw(RawLoadoutPreset raw) {
+  factory fromRaw(RawLoadoutPreset raw) {
     return LoadoutPreset(
       focusSchool: raw.focusSchool != null ? Polarities.translatePolarity(raw.focusSchool!) : null,
       icon: raw.presetIcon,

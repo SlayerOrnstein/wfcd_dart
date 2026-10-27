@@ -3,5 +3,5 @@
 /// {@endtemplate}
 class ProfileModels {
   /// {@macro profile_models}
-  const ProfileModels();
+  const new();
 }

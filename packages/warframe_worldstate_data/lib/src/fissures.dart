@@ -25,9 +25,9 @@ enum FissureTier {
   /// Only for new tiers that haven't been added. That means that any new tiers need to be added before unknown
   unknown;
 
-  const FissureTier();
+  new();
 
-  factory FissureTier.fromKey(String key) {
+  factory fromKey(String key) {
     return FissureTier.values.firstWhereOrNull((i) => i.key == key) ?? FissureTier.unknown;
   }
 

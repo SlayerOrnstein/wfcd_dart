@@ -3,7 +3,7 @@
 /// {@endtemplate}
 class ParsingException implements Exception {
   /// {@macro parsing_exception}
-  ParsingException(this.message);
+  new(this.message);
 
   /// Error message
   final String message;

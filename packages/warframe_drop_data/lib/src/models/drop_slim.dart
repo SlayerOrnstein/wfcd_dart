@@ -8,7 +8,7 @@ part 'drop_slim.mapper.dart';
 @MappableClass()
 class DropSlim with DropSlimMappable {
   /// {@macro drop_slim}
-  DropSlim({required this.place, required this.item, required this.rarity, required this.chance});
+  new({required this.place, required this.item, required this.rarity, required this.chance});
 
   /// [DropSlim] from json string
   static const DropSlim Function(String json) fromJson = DropSlimMapper.fromJson;

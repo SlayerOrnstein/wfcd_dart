@@ -1,7 +1,12 @@
 include: package:very_good_analysis/analysis_options.yaml
 
 formatter:
-   page_width: 120
+  page_width: 120
+
+analyzer:
+  exclude:
+    - packages/**/lib/src/models/*.mapper.dart
+    - packages/warframe_worldstate_data/lib/src/i18n/*.g.dart
 
 linter:
   rules:

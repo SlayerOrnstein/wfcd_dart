@@ -59,7 +59,7 @@ enum RelicStates {
 @MappableClass()
 class Relic with RelicMappable {
   /// Constructor
-  Relic({required this.id, required this.tier, required this.name, required this.state, required this.rewards});
+  new({required this.id, required this.tier, required this.name, required this.state, required this.rewards});
 
   /// ID hash for this specfic relic
   final String id;

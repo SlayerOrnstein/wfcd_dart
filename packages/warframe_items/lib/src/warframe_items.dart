@@ -14,7 +14,7 @@ typedef Preprocessor = Map<String, dynamic> Function(ItemContext);
 typedef OnProgress = void Function(String message, {int current, int total});
 
 class WarframeItems {
-  WarframeItems({Client? client, this.onProgress}) : _client = client ?? Client() {
+  new({Client? client, this.onProgress}) : _client = client ?? Client() {
     addPreprocessor(sanitizeItem);
     addPreprocessor(addTypes);
     addPreprocessor(addCategory);
@@ -123,7 +123,7 @@ class WarframeItems {
     final resources = _types.mapIndexed((index, export) async {
       onProgress?.call('Fetching resources...', total: enIndex.length, current: index + 1);
       final entry = _findEntry(enIndex, export);
-      return publicExport.fetchManifest(entry);
+      return await publicExport.fetchManifest(entry);
     });
 
     final exports = await Future.wait(resources);

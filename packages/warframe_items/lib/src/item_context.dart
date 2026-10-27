@@ -1,7 +1,7 @@
 import 'package:logging/logging.dart';
 
 class ItemContext {
-  ItemContext({required this.category, required this.item, required this.textures, Logger? logger})
+  new({required this.category, required this.item, required this.textures, Logger? logger})
     : logger = logger ?? Logger('');
 
   final String category;

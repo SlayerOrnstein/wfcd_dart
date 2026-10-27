@@ -9,7 +9,7 @@ part 'loadout_item.mapper.dart';
 
 @MappableClass(caseStyle: CaseStyle.pascalCase)
 class RawLoadoutItem with RawLoadoutItemMappable {
-  RawLoadoutItem({
+  new({
     required this.itemId,
     required this.itemType,
     required this.itemName,
@@ -58,7 +58,7 @@ class RawLoadoutItem with RawLoadoutItemMappable {
 
 @MappableClass()
 class LoadoutItem with LoadoutItemMappable {
-  LoadoutItem({
+  new({
     required this.id,
     required this.uniqueName,
     required this.name,
@@ -79,7 +79,7 @@ class LoadoutItem with LoadoutItemMappable {
     required this.infestationDate,
   });
 
-  factory LoadoutItem.fromRaw(RawLoadoutItem raw) {
+  factory fromRaw(RawLoadoutItem raw) {
     final names = raw.itemName?.split('|');
 
     raw.archonCrystalUpgrades?.removeWhere((c) => c is! Map);

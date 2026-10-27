@@ -24,7 +24,7 @@ enum Syndicates {
   /// Hex
   hex('hexRewards');
 
-  const Syndicates(this.id);
+  new(this.id);
 
   /// Html ID of the bounty reward table
   final String id;

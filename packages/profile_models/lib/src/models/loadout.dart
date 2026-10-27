@@ -9,7 +9,7 @@ typedef RawXpItem = ({String itemType, @MappableField(key: 'XP') int xp});
 
 @MappableClass(caseStyle: CaseStyle.pascalCase)
 class RawLoadout with RawLoadoutMappable {
-  RawLoadout({
+  new({
     required this.skins,
     required this.suits,
     required this.pistols,
@@ -35,7 +35,7 @@ typedef XpItem = ({String uniqueName, int xp});
 
 @MappableClass()
 class Loadout with LoadoutMappable {
-  Loadout({
+  new({
     required this.warframe,
     required this.primary,
     required this.secondary,
@@ -43,7 +43,7 @@ class Loadout with LoadoutMappable {
     required this.xpInfo,
   });
 
-  factory Loadout.fromRaw(RawLoadout raw) {
+  factory fromRaw(RawLoadout raw) {
     return Loadout(
       warframe: raw.suits.first.toLoadoutItem(),
       primary: raw.longGuns?.first.toLoadoutItem(),

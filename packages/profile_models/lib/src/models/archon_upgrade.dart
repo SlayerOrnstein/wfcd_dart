@@ -5,7 +5,7 @@ part 'archon_upgrade.mapper.dart';
 
 @MappableClass(caseStyle: CaseStyle.pascalCase)
 class RawArchonUpgrade with RawArchonUpgradeMappable {
-  RawArchonUpgrade({required this.color, required this.upgradeType});
+  new({required this.color, required this.upgradeType});
 
   static const RawArchonUpgrade Function(Map<String, dynamic> map) fromMap = RawArchonUpgradeMapper.fromMap;
 
@@ -17,9 +17,9 @@ class RawArchonUpgrade with RawArchonUpgradeMappable {
 
 @MappableClass()
 class ArchonUpgrade with ArchonUpgradeMappable {
-  ArchonUpgrade({required this.color, required this.modifier});
+  new({required this.color, required this.modifier});
 
-  factory ArchonUpgrade.fromRaw(RawArchonUpgrade raw, [WorldstateDataLocale locale = .en]) {
+  factory fromRaw(RawArchonUpgrade raw, [WorldstateDataLocale locale = .en]) {
     final shards = archonShards(locale);
 
     return ArchonUpgrade(

@@ -1,5 +1,5 @@
 class WarframeExportException implements Exception {
-  WarframeExportException(this.message, [this.statusCode]);
+  new(this.message, [this.statusCode]);
 
   final String message;
   final int? statusCode;

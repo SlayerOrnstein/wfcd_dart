@@ -9,7 +9,7 @@ part 'blueprint_part.mapper.dart';
 @MappableClass()
 class BlueprintPart with BlueprintPartMappable {
   /// {@macro blueprint_part}
-  const BlueprintPart({required this.id, required this.name, required this.enemies});
+  const new({required this.id, required this.name, required this.enemies});
 
   /// Creates an [BlueprintPart] from map
   static const BlueprintPart Function(Map<String, dynamic> map) fromMap = BlueprintPartMapper.fromMap;

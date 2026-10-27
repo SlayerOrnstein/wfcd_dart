@@ -6,7 +6,7 @@ import 'package:warframe_items/src/enums.dart';
 import 'package:warframe_items/src/extensions.dart';
 
 class Items {
-  Items(this._data, this._textures);
+  new(this._data, this._textures);
 
   final Map<Category, List<Map<String, dynamic>>> _data;
   final List<Map<String, dynamic>> _textures;

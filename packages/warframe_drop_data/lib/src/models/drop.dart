@@ -8,7 +8,7 @@ part 'drop.mapper.dart';
 @MappableClass()
 class ItemDrop with ItemDropMappable {
   /// {@macro enemy_drop}
-  const ItemDrop({required this.id, required this.item, required this.chance, required this.rarity, this.status});
+  const new({required this.id, required this.item, required this.chance, required this.rarity, this.status});
 
   /// Creates an [ItemDrop] from map
   static const ItemDrop Function(Map<String, dynamic> map) fromMap = ItemDropMapper.fromMap;

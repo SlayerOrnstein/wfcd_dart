@@ -5,7 +5,7 @@ part 'polarity.mapper.dart';
 
 @MappableClass(caseStyle: CaseStyle.pascalCase)
 class RawPolarity with RawPolarityMappable {
-  RawPolarity({required this.value, required this.slot});
+  new({required this.value, required this.slot});
 
   final String value;
   final int slot;
@@ -15,9 +15,9 @@ class RawPolarity with RawPolarityMappable {
 
 @MappableClass()
 class Polarity with PolarityMappable {
-  Polarity({required this.polarity, required this.slot});
+  new({required this.polarity, required this.slot});
 
-  factory Polarity.fromRaw(RawPolarity raw) {
+  factory fromRaw(RawPolarity raw) {
     return Polarity(polarity: Polarities.translatePolarity(raw.value), slot: raw.slot);
   }
 

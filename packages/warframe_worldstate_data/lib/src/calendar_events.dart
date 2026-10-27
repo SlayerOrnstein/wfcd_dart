@@ -14,7 +14,7 @@ enum CalendarEvents {
   /// Calendar birthday
   plot('CET_PLOT', 'Birthday');
 
-  const CalendarEvents(this.uniqueName, this.translation);
+  new(this.uniqueName, this.translation);
 
   /// Unique name
   final String uniqueName;

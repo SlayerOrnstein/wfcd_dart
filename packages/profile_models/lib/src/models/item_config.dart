@@ -5,7 +5,7 @@ part 'item_config.mapper.dart';
 
 @MappableClass(caseStyle: CaseStyle.pascalCase)
 class RawItemConfig with RawItemConfigMappable {
-  RawItemConfig({
+  new({
     required this.skins,
     required this.pvpUgrades,
     required this.pricol,
@@ -28,7 +28,7 @@ class RawItemConfig with RawItemConfigMappable {
 
 @MappableClass()
 class ItemConfig with ItemConfigMappable {
-  ItemConfig({
+  new({
     required this.skins,
     required this.conclaveUpgrades,
     required this.primaryColor,
@@ -37,7 +37,7 @@ class ItemConfig with ItemConfigMappable {
     required this.syandanaColor,
   });
 
-  factory ItemConfig.fromRaw(RawItemConfig raw) {
+  factory fromRaw(RawItemConfig raw) {
     return ItemConfig(
       skins: raw.skins ?? [],
       conclaveUpgrades: raw.pvpUgrades ?? [],

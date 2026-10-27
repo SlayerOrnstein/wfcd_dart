@@ -18,7 +18,7 @@ enum FocusSchools {
   /// Unairu
   unairu('Focus/Ward');
 
-  const FocusSchools(this.value);
+  new(this.value);
 
   /// Raw value
   final String value;

@@ -77,7 +77,7 @@ enum Category {
   /// Exalted Weapon
   exalted('Exalted');
 
-  const Category(this.value);
+  new(this.value);
 
   /// Category display name
   final String value;
@@ -105,7 +105,7 @@ enum DamageTypes {
   energyDrain(18),
   trueType(19);
 
-  const DamageTypes(this.position);
+  new(this.position);
 
   final int position;
 
@@ -135,7 +135,7 @@ enum ExportTypes {
   gear('ExportGear'),
   recipes('ExportRecipes');
 
-  const ExportTypes(this.rootKey);
+  new(this.rootKey);
 
   final String rootKey;
 }
@@ -685,7 +685,7 @@ enum ItemTypes {
     r'Part$',
   ]);
 
-  const ItemTypes(this.value, this.patterns, {this.append = false});
+  new(this.value, this.patterns, {this.append = false});
 
   /// Type name
   final String value;
@@ -730,7 +730,7 @@ enum Languages {
   uk('uk'),
   zh('zh');
 
-  const Languages(this.code);
+  new(this.code);
 
   final String code;
 }
@@ -741,7 +741,7 @@ enum RelicGrades {
   flawless('Gold'),
   radiant('Platinum');
 
-  const RelicGrades(this.id);
+  new(this.id);
 
   final String id;
 }

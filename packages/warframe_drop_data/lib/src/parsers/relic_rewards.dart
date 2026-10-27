@@ -17,8 +17,6 @@ Relic? parseRelic(String str) {
   final tier = RelicTypes.values.firstWhereOrNull((i) => i.name == results[1]?.toLowerCase());
   final state = RelicStates.values.firstWhereOrNull((i) => i.name == results[5]?.toLowerCase());
 
-  if (state == null) print(str);
-
   return Relic(
     id: hash('${tier}_${relicName}_$state'),
     name: relicName?.toUpperCase() ?? '',

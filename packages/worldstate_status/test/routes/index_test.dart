@@ -6,7 +6,7 @@ import 'package:test/test.dart';
 
 import '../../routes/index.dart' as route;
 
-class _MockRequestContext extends Mock implements RequestContext {}
+class _MockRequestContext extends Mock implements RequestContext;
 
 void main() {
   group('GET /', () {

@@ -5,7 +5,7 @@ part 'quest_rewards.mapper.dart';
 
 @MappableClass()
 class QuestRewards with QuestRewardsMappable {
-  QuestRewards({required this.id, required this.quest, required this.rewards});
+  new({required this.id, required this.quest, required this.rewards});
 
   /// Unique generated ID
   final String id;

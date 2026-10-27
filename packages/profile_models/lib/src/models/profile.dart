@@ -11,7 +11,7 @@ typedef RawOperatorAlignment = ({double wisdom, double alignment});
 
 @MappableClass(caseStyle: CaseStyle.pascalCase)
 class RawProfile with RawProfileMappable {
-  RawProfile({
+  new({
     required this.accountId,
     required this.displayName,
     required this.platformNames,
@@ -92,7 +92,7 @@ typedef OperatorAlignment = ({double wisdom, double alignment});
 
 @MappableClass()
 class DailyStanding with DailyStandingMappable {
-  DailyStanding({
+  new({
     required this.daily,
     this.conclave,
     this.simaris,
@@ -127,7 +127,7 @@ class DailyStanding with DailyStandingMappable {
 
 @MappableClass()
 class Profile with ProfileMappable {
-  Profile({
+  new({
     required this.id,
     required this.username,
     required this.platformUsernames,
@@ -145,7 +145,7 @@ class Profile with ProfileMappable {
     this.unlockedAlignment = false,
   });
 
-  factory Profile.fromRaw(RawProfile raw) {
+  factory fromRaw(RawProfile raw) {
     return Profile(
       id: parseId(raw.accountId),
       username: raw.displayName,

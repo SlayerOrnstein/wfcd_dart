@@ -7,9 +7,9 @@ import 'package:warframe_items/src/constants.dart';
 import 'package:warframe_items/src/enums.dart';
 
 class ManifestEntry {
-  ManifestEntry({required this.filename, required this.hash});
+  new({required this.filename, required this.hash});
 
-  factory ManifestEntry.parse(String line) {
+  factory parse(String line) {
     final parts = line.trim().split('!');
     return ManifestEntry(filename: parts[0], hash: parts[1]);
   }
@@ -22,7 +22,7 @@ class ManifestEntry {
 }
 
 class PublicExport {
-  PublicExport([Client? client]) : _client = client ?? Client();
+  new([Client? client]) : _client = client ?? Client();
 
   final Client _client;
   final _newLineRegEx = RegExp('\r?\n');
@@ -38,6 +38,6 @@ class PublicExport {
     final res = await _client.get(entry.url);
     final sanitized = utf8.decode(res.bodyBytes).replaceAll(_newLineRegEx, '');
 
-    return Isolate.run(() => jsonDecode(sanitized) as Map<String, dynamic>);
+    return await Isolate.run(() => jsonDecode(sanitized) as Map<String, dynamic>);
   }
 }
