@@ -3,6 +3,34 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2026-12-11
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
+ - There are no breaking changes in this release.
+
+Packages with other changes:
+
+ - [`worldstate_models` - `v0.1.18+15`](#worldstate_models---v011815)
+ - [`worldstate_status` - `v1.0.65`](#worldstate_status---v1065)
+
+Packages with dependency updates only:
+
+> Packages listed below depend on other packages in this workspace that have had changes. Their versions have been incremented to bump the minimum dependency versions of the packages they depend upon in this project.
+
+ - `worldstate_status` - `v1.0.65`
+
+---
+
+#### `worldstate_models` - `v0.1.18+15`
+
+ - **FIX**(fissures): don't throw when a node doesn't exist. ([7287701b](https://github.com/SlayerOrnstein/wfcd_dart/commit/7287701bf4c8b4e9ef2bf3a189c7c10de58a9875))
+
+
 ## 2026-10-26
 
 ### Changes
