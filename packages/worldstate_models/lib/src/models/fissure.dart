@@ -87,7 +87,7 @@ class VoidFissure extends WorldstateObject with VoidFissureMappable {
 
   static List<RegionRewardPool> _findRewardPools(String node, DropData drops, {bool isStrom = false}) {
     final planet = RegExp(r'\(([^)]+)\)').firstMatch(node)?.group(1);
-    if (planet == null) return throw FormatException('the give node is not valid: $node');
+    if (planet == null) return [];
     final nodeName = node.split('(').first.trim();
 
     // Data does not include 'Proxima' in its naming scheme
