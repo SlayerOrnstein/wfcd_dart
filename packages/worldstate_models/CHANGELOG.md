@@ -1,3 +1,7 @@
+## 0.1.19+16
+
+ - Update a dependency to the latest release.
+
 ## 0.1.18+15
 
  - **FIX**(fissures): don't throw when a node doesn't exist. ([7287701b](https://github.com/SlayerOrnstein/wfcd_dart/commit/7287701bf4c8b4e9ef2bf3a189c7c10de58a9875))

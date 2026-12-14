@@ -3,6 +3,36 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2026-12-14
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
+ - There are no breaking changes in this release.
+
+Packages with other changes:
+
+ - [`warframe_drop_data` - `v0.1.11+5`](#warframe_drop_data---v01115)
+ - [`worldstate_status` - `v1.0.66`](#worldstate_status---v1066)
+ - [`worldstate_models` - `v0.1.19+16`](#worldstate_models---v011916)
+
+Packages with dependency updates only:
+
+> Packages listed below depend on other packages in this workspace that have had changes. Their versions have been incremented to bump the minimum dependency versions of the packages they depend upon in this project.
+
+ - `worldstate_status` - `v1.0.66`
+ - `worldstate_models` - `v0.1.19+16`
+
+---
+
+#### `warframe_drop_data` - `v0.1.11+5`
+
+ - **FEAT**(warframe_drop_data): add the ability to slim down drops into one class. ([92d68f35](https://github.com/SlayerOrnstein/wfcd_dart/commit/92d68f35715cc708673e9e66f3be768b5cf01224))
+
+
 ## 2026-12-11
 
 ### Changes

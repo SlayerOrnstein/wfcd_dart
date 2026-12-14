@@ -1,3 +1,7 @@
+## 0.1.11+5
+
+ - **FEAT**(warframe_drop_data): add the ability to slim down drops into one class. ([92d68f35](https://github.com/SlayerOrnstein/wfcd_dart/commit/92d68f35715cc708673e9e66f3be768b5cf01224))
+
 ## 0.1.10+4
 
  - **FIX**(worldstate_models): tidy up models. ([0a0eed48](https://github.com/SlayerOrnstein/wfcd_dart/commit/0a0eed4848bcbc02acc9afe23ee55ec489686ca2))
