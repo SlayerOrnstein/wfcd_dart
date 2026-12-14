@@ -21,7 +21,7 @@ List<Avatar> parseBlueprintByAvatar(Element body) {
       final chance = parseChance(tr.children[1].text);
       if (chance == null) throw ParsingException('Failed to parse ${tr.children[1].text}');
 
-      enemy = Avatar(id: hash(text), name: text, chance: chance, items: []);
+      enemy = Avatar(id: hash(text), name: text, dropChance: chance, items: []);
     }
 
     if (element.localName == 'td' && element.className != 'blank-row') {

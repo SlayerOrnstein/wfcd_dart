@@ -27,8 +27,11 @@ class AvatarMapper extends ClassMapperBase<Avatar> {
   static const Field<Avatar, String> _f$id = Field('id', _$id);
   static String _$name(Avatar v) => v.name;
   static const Field<Avatar, String> _f$name = Field('name', _$name);
-  static double _$chance(Avatar v) => v.chance;
-  static const Field<Avatar, double> _f$chance = Field('chance', _$chance);
+  static double _$dropChance(Avatar v) => v.dropChance;
+  static const Field<Avatar, double> _f$dropChance = Field(
+    'dropChance',
+    _$dropChance,
+  );
   static List<ItemDrop> _$items(Avatar v) => v.items;
   static const Field<Avatar, List<ItemDrop>> _f$items = Field('items', _$items);
 
@@ -36,7 +39,7 @@ class AvatarMapper extends ClassMapperBase<Avatar> {
   final MappableFields<Avatar> fields = const {
     #id: _f$id,
     #name: _f$name,
-    #chance: _f$chance,
+    #dropChance: _f$dropChance,
     #items: _f$items,
   };
   @override
@@ -46,7 +49,7 @@ class AvatarMapper extends ClassMapperBase<Avatar> {
     return Avatar(
       id: data.dec(_f$id),
       name: data.dec(_f$name),
-      chance: data.dec(_f$chance),
+      dropChance: data.dec(_f$dropChance),
       items: data.dec(_f$items),
     );
   }
@@ -99,7 +102,12 @@ abstract class AvatarCopyWith<$R, $In extends Avatar, $Out>
     implements ClassCopyWith<$R, $In, $Out> {
   ListCopyWith<$R, ItemDrop, ItemDropCopyWith<$R, ItemDrop, ItemDrop>>
   get items;
-  $R call({String? id, String? name, double? chance, List<ItemDrop>? items});
+  $R call({
+    String? id,
+    String? name,
+    double? dropChance,
+    List<ItemDrop>? items,
+  });
   AvatarCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(Then<$Out2, $R2> t);
 }
 
@@ -117,20 +125,24 @@ class _AvatarCopyWithImpl<$R, $Out> extends ClassCopyWithBase<$R, Avatar, $Out>
     (v) => call(items: v),
   );
   @override
-  $R call({String? id, String? name, double? chance, List<ItemDrop>? items}) =>
-      $apply(
-        FieldCopyWithData({
-          if (id != null) #id: id,
-          if (name != null) #name: name,
-          if (chance != null) #chance: chance,
-          if (items != null) #items: items,
-        }),
-      );
+  $R call({
+    String? id,
+    String? name,
+    double? dropChance,
+    List<ItemDrop>? items,
+  }) => $apply(
+    FieldCopyWithData({
+      if (id != null) #id: id,
+      if (name != null) #name: name,
+      if (dropChance != null) #dropChance: dropChance,
+      if (items != null) #items: items,
+    }),
+  );
   @override
   Avatar $make(CopyWithData data) => Avatar(
     id: data.get(#id, or: $value.id),
     name: data.get(#name, or: $value.name),
-    chance: data.get(#chance, or: $value.chance),
+    dropChance: data.get(#dropChance, or: $value.dropChance),
     items: data.get(#items, or: $value.items),
   );
 

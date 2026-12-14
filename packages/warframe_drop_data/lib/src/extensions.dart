@@ -33,3 +33,104 @@ extension PlanetExtension on Planet {
     }
   }
 }
+
+extension DropDataExtension on DropData {
+  List<DropSlim> minimize() => [
+    ..._minMisRewards(),
+    ..._minQuestRewards(),
+    ..._minBPRewards(),
+    ..._minBounty(),
+    ..._minAvatar(),
+  ];
+
+  List<DropSlim> _minMisRewards() {
+    return missionRewards
+        .map((planet) {
+          final rewards = <DropSlim>[];
+
+          for (final node in planet.nodes) {
+            final nodeRewards = switch (node) {
+              SingleRewardPool(:final name, :final rewards) => rewards.map(
+                (r) => DropSlim(place: '$name (${planet.name})', item: r.item, rarity: r.rarity, chance: r.chance),
+              ),
+              MultiRewardPool(:final name, :final rewards) => _mapRotations('$name (${planet.name})', rewards),
+            };
+
+            rewards.addAll(nodeRewards);
+          }
+
+          return rewards;
+        })
+        .fold(<DropSlim>[], (prev, curr) => prev..addAll(curr));
+  }
+
+  List<DropSlim> _minQuestRewards() {
+    return questRewards
+        .map((q) => _mapRotations(q.quest, q.rewards))
+        .fold(<DropSlim>[], (prev, curr) => prev..addAll(curr));
+  }
+
+  List<DropSlim> _minBPRewards() {
+    return blueprintDrops
+        .map((bp) {
+          final drops = <DropSlim>[];
+          for (final enemy in bp.enemies) {
+            // TODO(Orn): Missing enemyItemDropChance https://github.com/WFCD/warframe-drop-data/blob/470842072676eb07f817a6b46091252268b03a2a/lib/utils.js#L132
+            drops.add(DropSlim(place: enemy.item, item: bp.name, rarity: enemy.rarity, chance: enemy.chance));
+          }
+
+          return drops;
+        })
+        .fold(<DropSlim>[], (prev, curr) => prev..addAll(curr));
+  }
+
+  List<DropSlim> _minBounty() {
+    return bountyRewardTables
+        .map((bounty) => _mapRotations(bounty.level, bounty.rewards))
+        .fold(<DropSlim>[], (prev, curr) => prev..addAll(curr))
+        .toList();
+  }
+
+  List<DropSlim> _minAvatar() {
+    final sources = [
+      ...modsByAvatar,
+      ...sigilsByAvatar,
+      ...modsByAvatar,
+      ...resourcesByAvatar,
+      ...additionalItemsByAvatar,
+    ];
+
+    final drops = <DropSlim>[];
+
+    for (final source in sources) {
+      for (final item in source.items) {
+        drops.add(
+          DropSlim(
+            place: source.name,
+            item: item.item,
+            rarity: item.rarity,
+            chance: double.parse(
+              ((item.chance / 100) * (source.dropChance / 100) * 100).toStringAsFixed(2),
+            ), // This one may be very wrong
+          ),
+        );
+      }
+    }
+
+    return drops;
+  }
+
+  List<DropSlim> _mapRotations(String mission, Rotations rotations) {
+    return [
+      ...rotations.a.map(
+        (r) => DropSlim(place: '$mission, Rotation A', item: r.item, rarity: r.rarity, chance: r.chance),
+      ),
+      ...rotations.b.map(
+        (r) => DropSlim(place: '$mission, Rotation B', item: r.item, rarity: r.rarity, chance: r.chance),
+      ),
+      ...rotations.c.map(
+        (r) => DropSlim(place: '$mission, Rotation C', item: r.item, rarity: r.rarity, chance: r.chance),
+      ),
+    ];
+  }
+}

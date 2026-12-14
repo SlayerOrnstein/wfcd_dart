@@ -19,7 +19,7 @@ List<Avatar> parseEnemyModTables(Element element) {
 
       final modDropChanceText = tr.children[1].text.split(':').last.trim().replaceAll('%', '');
       final modDropChance = double.parse(modDropChanceText);
-      enemy = Avatar(id: hash(text), name: text, chance: modDropChance, items: []);
+      enemy = Avatar(id: hash(text), name: text, dropChance: modDropChance, items: []);
     }
 
     if (elem.localName == 'td' && elem.className != 'blank-row') {

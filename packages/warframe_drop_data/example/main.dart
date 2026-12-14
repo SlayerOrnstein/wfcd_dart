@@ -14,11 +14,17 @@ Future<void> main() async {
   final document = parse(html, encoding: 'utf-8').body;
   if (document == null) throw Exception('Failed to get page');
 
-  final drops = buildDropData(document).toMap();
+  final drops = buildDropData(document);
+  final json = drops.toMap();
   final dir = Directory(join('packages', 'warframe_drop_data'));
-  for (final key in drops.keys) {
+  for (final key in json.keys) {
     File(join(dir.absolute.path, 'build', '$key.json'))
       ..createSync(recursive: true)
-      ..writeAsStringSync(jsonEncode(drops[key]));
+      ..writeAsStringSync(jsonEncode(json[key]));
+  }
+
+  final minimizad = drops.minimize();
+  for (final item in minimizad.where((i) => i.item == 'Crimson Dervish')) {
+    print('${item.item}    ${item.place}    ${item.rarity}(${item.chance}%)');
   }
 }

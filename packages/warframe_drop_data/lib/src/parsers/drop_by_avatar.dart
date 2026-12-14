@@ -48,7 +48,7 @@ List<Avatar>? parseAvatarDropTables(Element body, Avatars avatar) {
       }
 
       baseChance = double.parse(chance) / 100;
-      source = Avatar(id: hash(text), name: text, chance: baseChance, items: []);
+      source = Avatar(id: hash(text), name: text, dropChance: baseChance, items: []);
     }
 
     if (element.localName == 'td') {
