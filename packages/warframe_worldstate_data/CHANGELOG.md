@@ -1,3 +1,7 @@
+## 0.1.7+18
+
+ - **FIX**(warframe_worldstate_data): update translation data. ([9ed57564](https://github.com/SlayerOrnstein/wfcd_dart/commit/9ed575640b87d7d099ae046ff380612a79fc08c2))
+
 ## 0.1.6+17
 
  - **FIX**(worldstate_models): tidy up models. ([0a0eed48](https://github.com/SlayerOrnstein/wfcd_dart/commit/0a0eed4848bcbc02acc9afe23ee55ec489686ca2))

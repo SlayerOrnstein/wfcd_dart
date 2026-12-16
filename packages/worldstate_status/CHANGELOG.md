@@ -1,3 +1,7 @@
+## 1.0.67
+
+ - Update a dependency to the latest release.
+
 ## 1.0.66
 
  - Update a dependency to the latest release.
