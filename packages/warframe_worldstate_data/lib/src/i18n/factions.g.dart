@@ -7,7 +7,7 @@ part of 'factions.dart';
 // **************************************************************************
 
 const _$_en = r'''
-{"FC_CORPUS":{"value":"Corpus"},"FC_CORRUPTED":{"value":"Corrupted"},"FC_GRINEER":{"value":"Grineer"},"FC_INFESTATION":{"value":"Infested"},"FC_OROKIN":{"value":"Orokin"},"FC_SENTIENT":{"value":"Sentient"},"FC_MITW":{"value":"Man in the Wall"},"FC_NARMER":{"value":"Narmer"},"FC_SCALDRA":{"value":"Scaldra"},"FC_TECHROT":{"value":"Techrot"}}
+{"FC_CORPUS":{"value":"Corpus"},"FC_CORRUPTED":{"value":"Corrupted"},"FC_GRINEER":{"value":"Grineer"},"FC_INFESTATION":{"value":"Infested"},"FC_OROKIN":{"value":"Orokin"},"FC_SENTIENT":{"value":"Sentient"},"FC_TAU_SENTIENT":{"value":"Fornax Drowners"},"FC_MITW":{"value":"Man in the Wall"},"FC_NARMER":{"value":"Narmer"},"FC_SCALDRA":{"value":"Scaldra"},"FC_TECHROT":{"value":"Techrot"},"FC_DAZANNAH":{"value":"Sump Dazannah"}}
 ''';
 
 const _$_cs = r'''
