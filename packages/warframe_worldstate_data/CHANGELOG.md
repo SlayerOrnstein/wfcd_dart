@@ -1,3 +1,7 @@
+## 0.1.8+19
+
+ - **FIX**(warframe_worldstate_data): update string l18n. ([222d2927](https://github.com/SlayerOrnstein/wfcd_dart/commit/222d29279025152de3fec3752ebe723943191b17))
+
 ## 0.1.7+18
 
  - **FIX**(warframe_worldstate_data): update translation data. ([9ed57564](https://github.com/SlayerOrnstein/wfcd_dart/commit/9ed575640b87d7d099ae046ff380612a79fc08c2))

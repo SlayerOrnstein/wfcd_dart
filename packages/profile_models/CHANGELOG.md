@@ -1,3 +1,7 @@
+## 0.1.8+30
+
+ - Update a dependency to the latest release.
+
 ## 0.1.7+29
 
  - Update a dependency to the latest release.
