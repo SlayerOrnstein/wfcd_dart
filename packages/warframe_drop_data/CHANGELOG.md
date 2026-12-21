@@ -1,3 +1,7 @@
+## 0.1.12+6
+
+ - **FIX**(warframe_drop_data): update for `html` changes. ([82148767](https://github.com/SlayerOrnstein/wfcd_dart/commit/8214876737bde995238bf6d00943df4142b5421d))
+
 ## 0.1.11+5
 
  - **FEAT**(warframe_drop_data): add the ability to slim down drops into one class. ([92d68f35](https://github.com/SlayerOrnstein/wfcd_dart/commit/92d68f35715cc708673e9e66f3be768b5cf01224))

@@ -3,6 +3,36 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2026-12-21
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
+ - There are no breaking changes in this release.
+
+Packages with other changes:
+
+ - [`warframe_drop_data` - `v0.1.12+6`](#warframe_drop_data---v01126)
+ - [`worldstate_models` - `v0.1.22+19`](#worldstate_models---v012219)
+ - [`worldstate_status` - `v1.0.69`](#worldstate_status---v1069)
+
+Packages with dependency updates only:
+
+> Packages listed below depend on other packages in this workspace that have had changes. Their versions have been incremented to bump the minimum dependency versions of the packages they depend upon in this project.
+
+ - `worldstate_models` - `v0.1.22+19`
+ - `worldstate_status` - `v1.0.69`
+
+---
+
+#### `warframe_drop_data` - `v0.1.12+6`
+
+ - **FIX**(warframe_drop_data): update for `html` changes. ([82148767](https://github.com/SlayerOrnstein/wfcd_dart/commit/8214876737bde995238bf6d00943df4142b5421d))
+
+
 ## 2026-12-18
 
 ### Changes
