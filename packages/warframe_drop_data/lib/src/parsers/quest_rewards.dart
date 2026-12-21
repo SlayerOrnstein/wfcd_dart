@@ -4,16 +4,13 @@ import 'package:warframe_drop_data/src/models/quest_rewards.dart';
 import 'package:warframe_drop_data/src/utils.dart';
 import 'package:warframe_drop_data/warframe_drop_data.dart';
 
-List<QuestRewards> parseQuestRewards(Element element) {
-  final table = element.getElementsByTagName('#keyRewards').first.nextElementSibling;
-  final tBody = table?.children.first;
-  if (tBody == null) throw ParsingException('Failed parse keyRewards table');
-
+List<QuestRewards> parseQuestRewards(Element body) {
+  final table = body.findRewardTables('keyRewards');
   final quests = <QuestRewards>[];
 
   QuestRewards? questRewards;
   String? rotation;
-  for (final tr in tBody.children.where((tr) => tr.children.isNotEmpty)) {
+  for (final tr in table.children.where((tr) => tr.children.isNotEmpty)) {
     final elem = tr.children.first;
     final text = elem.text;
 

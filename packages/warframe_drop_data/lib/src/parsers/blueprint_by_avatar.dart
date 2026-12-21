@@ -5,13 +5,11 @@ import 'package:warframe_drop_data/src/utils.dart';
 
 /// Parse blueprint location by avatar
 List<Avatar> parseBlueprintByAvatar(Element body) {
-  final table = body.getElementsByTagName('#blueprintByAvatar').first;
-  final tbody = table.children.first;
-
+  final table = body.findRewardTables('blueprintByAvatar');
   final enemies = <Avatar>[];
 
   Avatar? enemy;
-  for (final tr in tbody.children.where((tr) => tr.children.isNotEmpty)) {
+  for (final tr in table.children.where((tr) => tr.children.isNotEmpty)) {
     final element = tr.children[0];
     final text = element.text;
 

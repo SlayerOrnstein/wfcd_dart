@@ -32,17 +32,14 @@ enum Syndicates {
 
 /// Parses syndicate bounty rewards
 List<BountyRewardTable> parseBountyRewardTables(Element body, Syndicates syndicate) {
-  final table = body.getElementsByTagName('#${syndicate.id}').first.nextElementSibling;
-  final tbody = table?.children.first;
-  if (tbody == null) throw ParsingException('no table for ${syndicate.id}');
-
+  final table = body.findRewardTables(syndicate.id);
   final rewards = <BountyRewardTable>[];
 
   String? stage;
   String? completion;
   BountyRewardTable? rewardTable;
   String? rotation;
-  for (final tr in tbody.children) {
+  for (final tr in table.children) {
     final element = tr.children[0];
     var text = element.text;
 

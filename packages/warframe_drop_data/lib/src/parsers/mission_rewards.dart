@@ -1,7 +1,6 @@
 import 'dart:developer' as developer;
 
 import 'package:html/dom.dart';
-import 'package:warframe_drop_data/src/exceptions.dart';
 import 'package:warframe_drop_data/src/utils.dart';
 import 'package:warframe_drop_data/warframe_drop_data.dart';
 
@@ -11,15 +10,12 @@ ParsedLocation _updateLocation(ParsedLocation location, String Function(String o
 
 /// Parses all mission rewards
 List<Planet> parseMissionRewards(Element body) {
-  final table = body.getElementsByTagName('#missionRewards').first.nextElementSibling;
-  final tbody = table?.children.first;
-  if (tbody == null) throw ParsingException("missionRewards table is empty when it shouldn't be");
-
+  final table = body.findRewardTables('missionRewards');
   final missionRewards = <String, Map<String, RegionRewardPool>>{};
 
   late ParsedLocation location;
   String? rotation;
-  for (final tr in tbody.children.where((tr) => tr.children.isNotEmpty)) {
+  for (final tr in table.children.where((tr) => tr.children.isNotEmpty)) {
     final element = tr.children[0];
     final text = element.text;
 

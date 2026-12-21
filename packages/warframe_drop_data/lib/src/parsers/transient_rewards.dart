@@ -4,16 +4,13 @@ import 'package:warframe_drop_data/src/extensions.dart';
 import 'package:warframe_drop_data/src/models/models.dart';
 import 'package:warframe_drop_data/src/utils.dart';
 
-List<RegionRewardPool> parseTransientRewards(Element element) {
-  final table = element.getElementsByTagName('#transientRewards').first.nextElementSibling;
-  final tbody = table?.children.first;
-  if (tbody == null) throw ParsingException('Failed to get #transientRewards table');
-
+List<RegionRewardPool> parseTransientRewards(Element body) {
+  final table = body.findRewardTables('transientRewards');
   final transientRewards = <RegionRewardPool>[];
 
   String? rotation;
   RegionRewardPool? rewardPool;
-  for (final tr in tbody.children.where((tr) => tr.children.isNotEmpty)) {
+  for (final tr in table.children.where((tr) => tr.children.isNotEmpty)) {
     final elem = tr.children.first;
     final text = elem.text;
 

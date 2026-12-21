@@ -1,6 +1,5 @@
 import 'package:collection/collection.dart';
 import 'package:html/dom.dart';
-import 'package:warframe_drop_data/src/exceptions.dart';
 import 'package:warframe_drop_data/src/models/models.dart';
 import 'package:warframe_drop_data/src/utils.dart';
 
@@ -28,13 +27,11 @@ Relic? parseRelic(String str) {
 
 /// Parses out relics from the drops page
 List<Relic> parseRelicRewards(Element element) {
-  final table = element.getElementsByTagName('#relicRewards').first.nextElementSibling;
-  final body = table?.children.first;
-  if (body == null) throw ParsingException('Could not parse relic rewards');
+  final table = element.findRewardTables('relicRewards');
 
   Relic? relic;
   final relics = <Relic>[];
-  for (final tr in body.children.where((etr) => etr.children.isNotEmpty)) {
+  for (final tr in table.children.where((etr) => etr.children.isNotEmpty)) {
     final elem = tr.children.first;
     final text = elem.text;
 

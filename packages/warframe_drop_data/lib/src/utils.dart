@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
+import 'package:html/dom.dart';
+import 'package:warframe_drop_data/src/exceptions.dart';
 
 /// Drop chance Record
 typedef DropChance = ({String rarity, double chance, String? status});
@@ -74,4 +76,12 @@ ParsedLocation? parseLocation(String input) {
   }
 
   return (planet: planet, node: location, gameMode: gameMode, isEvent: input.contains('Event:'));
+}
+
+extension RewardPoolEx on Element {
+  Element findRewardTables(String id) {
+    final table = querySelector('#$id')?.nextElementSibling;
+    if (table == null) throw ParsingException("$id table is empty when it shouldn't be");
+    return table.children.first;
+  }
 }

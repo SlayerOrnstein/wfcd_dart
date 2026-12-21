@@ -5,9 +5,8 @@ import 'package:warframe_drop_data/src/utils.dart';
 
 /// Parses out blueprint/parts by drop
 List<BlueprintPart> parseBlueprintLocations(Element body) {
-  final table = body.getElementsByTagName('#blueprintByDrop').first.nextElementSibling!;
+  final table = body.findRewardTables('blueprintByDrop');
   final tbody = table.children.first.children;
-
   final items = <BlueprintPart>[];
 
   BlueprintPart? item;

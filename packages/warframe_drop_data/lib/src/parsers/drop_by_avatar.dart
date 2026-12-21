@@ -23,18 +23,12 @@ enum Avatars {
 
 /// Parse drop table for different avatars (enemies, items, etc...)
 List<Avatar>? parseAvatarDropTables(Element body, Avatars avatar) {
-  final table = body.getElementsByTagName('#${avatar.id}').first.nextElementSibling;
-  final tbody = table?.children.first;
-  if (tbody == null) {
-    developer.log('no table for ${avatar.id}');
-    return null;
-  }
-
+  final table = body.findRewardTables(avatar.id);
   final sources = <Avatar>[];
 
   Avatar? source;
   late double baseChance;
-  for (final tr in tbody.children.where((tr) => tr.children.isNotEmpty && tr.className != 'blank-row')) {
+  for (final tr in table.children.where((tr) => tr.children.isNotEmpty && tr.className != 'blank-row')) {
     final element = tr.children[0];
     final text = element.text;
 

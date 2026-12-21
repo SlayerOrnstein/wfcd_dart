@@ -1,16 +1,13 @@
 import 'package:html/dom.dart';
-import 'package:warframe_drop_data/src/exceptions.dart';
 import 'package:warframe_drop_data/src/models/models.dart';
 import 'package:warframe_drop_data/src/utils.dart';
 
 List<Avatar> parseEnemyModTables(Element element) {
-  final table = element.getElementsByTagName('#modByAvatar').first.nextElementSibling;
-  final tBody = table?.children.first;
-  if (tBody == null) throw ParsingException('Failed to extract #modByAvatar table');
-
+  final table = element.findRewardTables('modByAvatar');
   final enemies = <Avatar>{};
+
   Avatar? enemy;
-  for (final tr in tBody.children.where((tr) => tr.children.isNotEmpty)) {
+  for (final tr in table.children.where((tr) => tr.children.isNotEmpty)) {
     final elem = tr.children.first;
     final text = elem.text;
 
