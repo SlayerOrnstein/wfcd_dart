@@ -3,6 +3,40 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2026-12-25
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
+ - There are no breaking changes in this release.
+
+Packages with other changes:
+
+ - [`warframe_worldstate_data` - `v0.1.9+20`](#warframe_worldstate_data---v01920)
+ - [`profile_models` - `v0.1.9+31`](#profile_models---v01931)
+ - [`warframe_items` - `v0.1.7+20`](#warframe_items---v01720)
+ - [`worldstate_models` - `v0.1.23+20`](#worldstate_models---v012320)
+ - [`worldstate_status` - `v1.0.70`](#worldstate_status---v1070)
+
+Packages with dependency updates only:
+
+> Packages listed below depend on other packages in this workspace that have had changes. Their versions have been incremented to bump the minimum dependency versions of the packages they depend upon in this project.
+
+ - `profile_models` - `v0.1.9+31`
+ - `warframe_items` - `v0.1.7+20`
+ - `worldstate_models` - `v0.1.23+20`
+ - `worldstate_status` - `v1.0.70`
+
+---
+
+#### `warframe_worldstate_data` - `v0.1.9+20`
+
+ - **FIX**(warframe_worldstate_data): update lang data. ([be49ce37](https://github.com/SlayerOrnstein/wfcd_dart/commit/be49ce377087ad257d16128a786f947503380e8f))
+
+
 ## 2026-12-21
 
 ### Changes
