@@ -1,3 +1,7 @@
+## 0.1.10+21
+
+ - **FIX**(warframe_worldstate_data): update language strings:. ([bcf21f1f](https://github.com/SlayerOrnstein/wfcd_dart/commit/bcf21f1f235cffbb98de560b76bd6b5b7a04bd1c))
+
 ## 0.1.9+20
 
  - **FIX**(warframe_worldstate_data): update lang data. ([be49ce37](https://github.com/SlayerOrnstein/wfcd_dart/commit/be49ce377087ad257d16128a786f947503380e8f))
